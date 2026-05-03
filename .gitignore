@@ -1,0 +1,9 @@
+node_modules
+.react-router
+.wrangler
+.dev.vars
+.dev-server.log
+build
+dist
+*.local
+.DS_Store

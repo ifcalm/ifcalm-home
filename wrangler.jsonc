@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ifcalm-home",
+  "main": "./workers/app.ts",
+  "compatibility_date": "2026-05-03",
+  "assets": {
+    "directory": "./build/client"
+  },
+  "vars": {
+    "GO_API_BASE_URL": "https://api.example.com"
+  }
+}
