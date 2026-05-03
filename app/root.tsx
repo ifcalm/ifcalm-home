@@ -54,6 +54,10 @@ export default function App() {
 
   return (
     <div className="shell">
+      <div className="top-ribbon">
+        <span>React Router 7 + Cloudflare Workers</span>
+        <strong>服务端数据加载、登录、评论和后台管理已就绪</strong>
+      </div>
       <header className="site-header">
         <NavLink to="/" className="brand" end>
           IfCalm

@@ -22,34 +22,81 @@ export async function loader({ context }: Route.LoaderArgs) {
 
 export default function Home({ loaderData }: Route.ComponentProps) {
   return (
-    <section className="home-grid">
-      <div className="hero">
-        <p className="eyebrow">Content Platform</p>
-        <h1>一个面向长期内容、书籍和 AI 查询的站点骨架。</h1>
-        <p>
-          首页、文章、登录、用户中心和后台入口已经接入 React Router Framework
-          Mode，可以继续扩展评论、书籍章节、AI 查询和管理能力。
-        </p>
-        <div className="hero-actions">
-          <Link to="/articles" className="button primary">
-            浏览文章
-          </Link>
-          <Link to="/admin" className="button secondary">
-            进入后台
-          </Link>
+    <div className="home-page">
+      <section className="home-hero">
+        <div className="hero-copy">
+          <p className="eyebrow">IfCalm Content OS</p>
+          <h1>
+            <span>为长期写作、</span>
+            <span>书籍沉淀和</span>
+            <span>AI 查询搭建</span>
+            <span>一个安静但强大的</span>
+            <span>内容站。</span>
+          </h1>
+          <p>
+            <span>用 React Router Framework Mode</span>
+            <span>承接服务端数据加载、表单提交、登录会话、</span>
+            <span>评论和后台管理，把外部 API 与密钥</span>
+            <span>留在 Cloudflare Workers 服务端边界内。</span>
+          </p>
+          <div className="hero-actions">
+            <Link to="/articles" className="button primary">
+              开始阅读
+            </Link>
+            <Link to="/admin" className="button secondary">
+              管理内容
+            </Link>
+          </div>
         </div>
-      </div>
 
-      <aside className="status-panel" aria-label="服务端状态">
-        <span>数据来源</span>
-        <strong>{loaderData.fromApi ? "Go API" : "本地演示数据"}</strong>
-        <p>真实部署后由 Worker 的 loader 在服务端调用 GO_API_BASE_URL。</p>
-      </aside>
+        <div className="hero-board" aria-label="内容站能力概览">
+          <div className="board-topline">
+            <span>Framework Mode</span>
+            <strong>SSR</strong>
+          </div>
+          <div className="board-window">
+            <span className="window-dot green" />
+            <span className="window-dot yellow" />
+            <span className="window-dot purple" />
+            <div className="query-card">
+              <span>Ask IfCalm AI</span>
+              <strong>“帮我找出这本书里关于平静的章节。”</strong>
+            </div>
+            <div className="metric-row">
+              <span>loader</span>
+              <span>action</span>
+              <span>secrets</span>
+            </div>
+          </div>
+          <div className="status-strip">
+            <span>数据来源</span>
+            <strong>{loaderData.fromApi ? "Go API" : "本地演示数据"}</strong>
+          </div>
+        </div>
+      </section>
+
+      <section className="feature-strip" aria-label="站点能力">
+        <div>
+          <span>01</span>
+          <strong>文章与书籍</strong>
+          <p>结构化承载长文、章节、专题和后续检索。</p>
+        </div>
+        <div>
+          <span>02</span>
+          <strong>登录与评论</strong>
+          <p>action 处理提交，HttpOnly Cookie 管理会话。</p>
+        </div>
+        <div>
+          <span>03</span>
+          <strong>AI 查询</strong>
+          <p>外部 API 统一在服务端封装，密钥不进客户端。</p>
+        </div>
+      </section>
 
       <section className="content-section">
         <div className="section-heading">
-          <p className="eyebrow">Latest</p>
-          <h2>最新文章</h2>
+          <p className="eyebrow">Latest Articles</p>
+          <h2>从这里开始构建内容网络</h2>
         </div>
         <div className="article-list compact">
           {loaderData.articles.map((article) => (
@@ -61,6 +108,6 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           ))}
         </div>
       </section>
-    </section>
+    </div>
   );
 }
