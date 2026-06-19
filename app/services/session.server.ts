@@ -6,12 +6,19 @@ export function getSessionToken(request: Request) {
   return match?.[1] ? decodeURIComponent(match[1]) : null;
 }
 
-export function createSessionCookie(token: string) {
-  return `${SESSION_COOKIE}=${encodeURIComponent(
-    token,
-  )}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${60 * 60 * 24 * 7}`;
+// 本地开发走 http，浏览器会拒收带 Secure 的 Cookie，所以按请求协议决定是否加 Secure。
+function isSecureRequest(request: Request) {
+  return new URL(request.url).protocol === "https:";
 }
 
-export function destroySessionCookie() {
-  return `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
+export function createSessionCookie(token: string, request: Request) {
+  const secure = isSecureRequest(request) ? " Secure;" : "";
+  return `${SESSION_COOKIE}=${encodeURIComponent(
+    token,
+  )}; Path=/; HttpOnly;${secure} SameSite=Lax; Max-Age=${60 * 60 * 24 * 7}`;
+}
+
+export function destroySessionCookie(request: Request) {
+  const secure = isSecureRequest(request) ? " Secure;" : "";
+  return `${SESSION_COOKIE}=; Path=/; HttpOnly;${secure} SameSite=Lax; Max-Age=0`;
 }

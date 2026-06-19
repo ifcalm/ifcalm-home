@@ -2,7 +2,7 @@ import type { Route } from "./+types/$";
 import { Link, data } from "react-router";
 
 export const meta: Route.MetaFunction = () => [
-  { title: "404 | IfCalm" },
+  { title: "404 | 青衍" },
   { name: "robots", content: "noindex,nofollow" },
 ];
 
