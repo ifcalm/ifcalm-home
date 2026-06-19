@@ -6,8 +6,8 @@ import { createSessionCookie, destroySessionCookie } from "~/services/session.se
 import type { LoginResult } from "~/types/content";
 
 export const meta: Route.MetaFunction = () => [
-  { title: "登录 | IfCalm" },
-  { name: "description", content: "登录 IfCalm 用户中心。" },
+  { title: "登录 | 青衍" },
+  { name: "description", content: "登录 青衍 用户中心。" },
 ];
 
 export async function action({ context, request }: Route.ActionArgs) {
@@ -16,7 +16,7 @@ export async function action({ context, request }: Route.ActionArgs) {
 
   if (intent === "logout") {
     return redirect("/", {
-      headers: { "Set-Cookie": destroySessionCookie() },
+      headers: { "Set-Cookie": destroySessionCookie(request) },
     });
   }
 
@@ -34,7 +34,7 @@ export async function action({ context, request }: Route.ActionArgs) {
   });
 
   return redirect("/me", {
-    headers: { "Set-Cookie": createSessionCookie(result.token) },
+    headers: { "Set-Cookie": createSessionCookie(result.token, request) },
   });
 }
 

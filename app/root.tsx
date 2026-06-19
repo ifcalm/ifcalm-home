@@ -1,16 +1,13 @@
-import type { LinksFunction, LoaderFunctionArgs, MetaFunction } from "react-router";
+import type { LinksFunction, MetaFunction } from "react-router";
 import type { ReactNode } from "react";
 import {
-  Form,
   Links,
   Meta,
   NavLink,
   Outlet,
   Scripts,
   ScrollRestoration,
-  data,
   isRouteErrorResponse,
-  useLoaderData,
   useRouteError,
 } from "react-router";
 
@@ -19,17 +16,12 @@ import stylesheet from "./styles/app.css?url";
 export const links: LinksFunction = () => [{ rel: "stylesheet", href: stylesheet }];
 
 export const meta: MetaFunction = () => [
-  { title: "IfCalm" },
+  { title: "青衍" },
   {
     name: "description",
-    content: "IfCalm 内容站：文章、书籍、评论、AI 查询和后台管理。",
+    content: "一个安静的角落，用来写作、阅读和沉淀想法。",
   },
 ];
-
-export async function loader({ request }: LoaderFunctionArgs) {
-  const cookie = request.headers.get("Cookie") ?? "";
-  return data({ isSignedIn: cookie.includes("ifcalm_session=") });
-}
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
@@ -50,39 +42,25 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
-  const { isSignedIn } = useLoaderData<typeof loader>();
-
   return (
     <div className="shell">
-      <div className="top-ribbon">
-        <span>React Router 7 + Cloudflare Workers</span>
-        <strong>服务端数据加载、登录、评论和后台管理已就绪</strong>
-      </div>
       <header className="site-header">
         <NavLink to="/" className="brand" end>
-          IfCalm
+          青衍
         </NavLink>
         <nav className="site-nav" aria-label="主导航">
-          <NavLink to="/articles">文章</NavLink>
-          <NavLink to="/me">用户中心</NavLink>
-          <NavLink to="/admin">后台</NavLink>
-          {isSignedIn ? (
-            <Form method="post" action="/login" className="inline-form">
-              <button type="submit" name="intent" value="logout">
-                退出
-              </button>
-            </Form>
-          ) : (
-            <NavLink to="/login">登录</NavLink>
-          )}
+          <NavLink to="/" end>
+            首页
+          </NavLink>
+          <NavLink to="/thoughts">随想</NavLink>
         </nav>
       </header>
       <main>
         <Outlet />
       </main>
       <footer className="site-footer">
-        <span>© {new Date().getFullYear()} IfCalm</span>
-        <span>内容、书籍、评论与 AI 查询的长期站点底座。</span>
+        <span>© {new Date().getFullYear()} 青衍</span>
+        <span>写作、阅读与安静的想法。</span>
       </footer>
     </div>
   );

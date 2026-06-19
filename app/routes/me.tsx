@@ -6,8 +6,8 @@ import { getSessionToken } from "~/services/session.server";
 import type { UserProfile } from "~/types/content";
 
 export const meta: Route.MetaFunction = () => [
-  { title: "用户中心 | IfCalm" },
-  { name: "description", content: "IfCalm 用户中心。" },
+  { title: "用户中心 | 青衍" },
+  { name: "description", content: "青衍 用户中心。" },
 ];
 
 export async function loader({ context, request }: Route.LoaderArgs) {
