@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "wrangler dev",
+    "build": "node scripts/check-site.mjs",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {
